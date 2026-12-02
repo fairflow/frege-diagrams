@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>frege-diagrams: a tour of the figure language</title>
+<meta name="description" content="Frege-style formula trees and Kripke frame pictures drawn by Lean from one text: the tour of the figure language FGD, figure by figure.">
+<style>
+:root { color-scheme: light; }
+body { font-family: system-ui, sans-serif; line-height: 1.55; max-width: 64rem; margin: 2.5rem auto; padding: 0 1rem; color: #1d1d1f; background: #fff; }
+h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+h2 { font-size: 1.2rem; margin-top: 2.4rem; }
+h3 { font-size: .95rem; margin: 1rem 0 .4rem; }
+p.lead { margin-top: 0; opacity: .8; }
+section { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 1.6rem; }
+pre { overflow-x: auto; padding: .7rem .9rem; border-radius: 6px; background: #f3f3f5; font-size: .85rem; }
+.views { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: flex-end; }
+.views h3 { flex-basis: 100%; }
+figure { margin: 0; max-width: 100%; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid #eee; border-radius: 4px; background: #fff; }
+figcaption { font-size: .8rem; opacity: .75; margin-top: .2rem; }
+.box { border: 1px solid #ccd; border-radius: 6px; padding: .2rem 1rem .8rem; background: #fafafc; }
+footer { margin-top: 3rem; font-size: .85rem; opacity: .7; }
+</style>
+</head>
+<body>
+<h1>frege-diagrams: a tour</h1>
+<p class="lead">Kripke frame pictures and Frege-style formula trees, drawn by Lean from one text.</p>
+
+<p>One short text in the figure language FGD describes a formula of modal or
+first-order logic, with hints for its layout. From it the tool draws
+<em>view A</em>, the Kripke frame the formula talks about, and <em>view B</em>,
+the formula as a tree in the notation of Frege's <em>Begriffsschrift</em>,
+optionally with the binding links from each quantifier to the states it
+binds. This page shows the tour that comes with the editor,
+<code>examples/tour.fgd</code>, figure by figure: each figure's text, with
+its comment, beside the pictures drawn from it.</p>
+
+<p>The pictures here are fixed. In the editor every change to a picture (a
+dragged state, a moved notch, a pinned link) is a change to the text, and
+every change to the text redraws the pictures. The editor runs on your own
+machine, because each redraw is done by the compiled Lean program:</p>
+
+<div class="box">
+<h2 style="margin-top:.8rem">Run the editor yourself</h2>
+<p>You need git, <a href="https://lean-lang.org/install/">elan</a> (Lean's
+version manager, which fetches the right Lean by itself) and Python 3.</p>
+<pre>git clone https://github.com/fairflow/frege-diagrams
+cd frege-diagrams && lake build framediag
+python3 tools/framedit/framedit.py examples/tour.fgd</pre>
+<p>The last command opens the editor in your browser, on a local address.
+Each comment below says what to try there.</p>
+</div>
+
+<figure style="margin-top:1.2rem">
+<img src="tour/editor-demo.gif" width="1000" height="276" alt="The editor on figure 10: the name of u is moved in view A, and each move shows the line of text it rewrites, the old line struck through and the new one below">
+<figcaption>The editor on figure 10 (a recording): each move of the name
+of <em>u</em> in view A rewrites its position hint, and the banner shows the
+old line of text struck through and the new one below. The formula, and so
+view B, is unchanged.</figcaption>
+</figure>
+
+<p>More: <a href="https://github.com/fairflow/frege-diagrams">the repository</a>
+(README and quick start), <a href="https://github.com/fairflow/frege-diagrams/blob/main/docs/NOTATION.md">reading
+the pictures</a>, <a href="https://github.com/fairflow/frege-diagrams/blob/main/docs/LANGUAGE.md">the
+figure language</a>, <a href="https://github.com/fairflow/frege-diagrams/blob/main/docs/MANUAL.md">the
+manual</a>.</p>
+
+<h2>The figures</h2>
+<p>The file begins with defaults that hold for every figure below it:</p>
+<section><p>1. Defaults for the whole file.  A <code>default dash REL &quot;PATTERN&quot;</code> statement sets the line of a relation in every figure below (both views).  A pattern is typed text, one 4-unit cell per character: <code>-</code> ink, <code>.</code> a dot, space blank.  Try: change &quot;. &quot; to &quot;-- &quot; or to &quot;&quot; (solid) and watch figure 2.</p><pre>default dash &lt;= &quot;. &quot;
+default dash R° &quot;-.-.-.-&quot;</pre></section>
+<section><p>2. The defaults at work: <code>≤</code> dotted, <code>R°</code> dash-dot; a figure&#x27;s own <code>dash</code> hint wins over the default (here <code>⇝</code> stays wavy, <code>R</code> is long-dashed). Try: delete the hint <code>dash R &quot;-- &quot;</code>.</p><pre>fig t02_dashes [dash R &quot;-- &quot;] =
+  all t. if s &lt;= t then ex u. (t R° u &amp; u R s &amp; s ~&gt; u)</pre><div class="views"><h3><code>t02_dashes</code></h3><figure><img src="tour/svg/plain-t02_dashes.svg" alt="t02_dashes, view A: the frame" loading="lazy"><figcaption>view A: the frame</figcaption></figure><figure><img src="tour/svg/plain-t02_dashes_B.svg" alt="t02_dashes, view B: the formula tree" loading="lazy"><figcaption>view B: the formula tree</figcaption></figure><figure><img src="tour/svg/links-t02_dashes_B.svg" alt="t02_dashes, view B with binding links" loading="lazy"><figcaption>view B with binding links</figcaption></figure></div></section>
+<section><p>3. Several loops on one state (0.16.0): in view B two loops sit above the state, turned apart, its name below; from three on, the rest go below. In view A they are spaced evenly round the state.</p><pre>fig t03_two_loops = all s. t R s R s &lt;= s
+fig t03_four_loops [views B] = all s. t R s R s &lt;= s ~&gt; s = s R u</pre><div class="views"><h3><code>t03_two_loops</code></h3><figure><img src="tour/svg/plain-t03_two_loops.svg" alt="t03_two_loops, view A: the frame" loading="lazy"><figcaption>view A: the frame</figcaption></figure><figure><img src="tour/svg/plain-t03_two_loops_B.svg" alt="t03_two_loops, view B: the formula tree" loading="lazy"><figcaption>view B: the formula tree</figcaption></figure><figure><img src="tour/svg/links-t03_two_loops_B.svg" alt="t03_two_loops, view B with binding links" loading="lazy"><figcaption>view B with binding links</figcaption></figure></div><div class="views"><h3><code>t03_four_loops</code></h3><figure><img src="tour/svg/plain-t03_four_loops.svg" alt="t03_four_loops, view B: the formula tree" loading="lazy"><figcaption>view B: the formula tree</figcaption></figure><figure><img src="tour/svg/links-t03_four_loops.svg" alt="t03_four_loops, view B with binding links" loading="lazy"><figcaption>view B with binding links</figcaption></figure></div></section>
+<section><p>4. An arrow ending in <code>⊑</code> or <code>R°</code> ends in a hollow (infallible) state (0.15.0): <code>s ⊑ t</code> is drawn, and read, as <code>s ≤ t°</code>.  Mid-arrow a hollow bead marks the infallible intermediate state.</p><pre>fig t04_sqle = all t. (s &lt;=° t &amp; s &lt;=°;R t)</pre><div class="views"><h3><code>t04_sqle</code></h3><figure><img src="tour/svg/plain-t04_sqle.svg" alt="t04_sqle, view A: the frame" loading="lazy"><figcaption>view A: the frame</figcaption></figure><figure><img src="tour/svg/plain-t04_sqle_B.svg" alt="t04_sqle, view B: the formula tree" loading="lazy"><figcaption>view B: the formula tree</figcaption></figure><figure><img src="tour/svg/links-t04_sqle_B.svg" alt="t04_sqle, view B with binding links" loading="lazy"><figcaption>view B with binding links</figcaption></figure></div></section>
+<section><p>5. View A shows every quantifier (0.14.0): when no arrow enters the state it binds, the notch sits on a short stroke under the state.</p><pre>fig t05_mark = all t. t R s</pre><div class="views"><h3><code>t05_mark</code></h3><figure><img src="tour/svg/plain-t05_mark.svg" alt="t05_mark, view A: the frame" loading="lazy"><figcaption>view A: the frame</figcaption></figure><figure><img src="tour/svg/plain-t05_mark_B.svg" alt="t05_mark, view B: the formula tree" loading="lazy"><figcaption>view B: the formula tree</figcaption></figure><figure><img src="tour/svg/links-t05_mark_B.svg" alt="t05_mark, view B with binding links" loading="lazy"><figcaption>view B with binding links</figcaption></figure></div></section>
+<section><p>6. Editing view B.  Click a notch: the inspector sets it up, down or automatic (<code>notch x …</code>); drag it sideways to move it along its stroke. Click the start of a stroke or a fork&#x27;s dot to select a block: the handle at the end of the stroke into it (or ← →) lengthens that stroke (<code>stroke PATH DX</code>); the diamond at the start of a hypothesis (or ↑ ↓) gives it room above (<code>gap PATH DY</code>).  Drag a bound name up or down (<code>namedy x N</code>).</p><pre>fig t06_blocks [views B] =
+  all t. if s &lt;= u, (u &lt;= t &amp; ex v. t R v) then s &lt;= t</pre><div class="views"><h3><code>t06_blocks</code></h3><figure><img src="tour/svg/plain-t06_blocks.svg" alt="t06_blocks, view B: the formula tree" loading="lazy"><figcaption>view B: the formula tree</figcaption></figure><figure><img src="tour/svg/links-t06_blocks.svg" alt="t06_blocks, view B with binding links" loading="lazy"><figcaption>view B with binding links</figcaption></figure></div></section>
+<section><p>7. Links (toolbar: Links; Hide names).  Each binder&#x27;s links in its own colour, dashed in the Morse code of its name; <code>dash x &quot;…&quot;</code> gives one binder another pattern.  With names hidden the links alone say what binds what.  Drag a link segment to pin it (<code>route x …</code>).</p><pre>fig t07_links [dash u &quot;-- &quot;] =
+  all t. if s &lt;= t then ex u. (t R u° &amp; not ex v. u R v)</pre><div class="views"><h3><code>t07_links</code></h3><figure><img src="tour/svg/plain-t07_links.svg" alt="t07_links, view A: the frame" loading="lazy"><figcaption>view A: the frame</figcaption></figure><figure><img src="tour/svg/plain-t07_links_B.svg" alt="t07_links, view B: the formula tree" loading="lazy"><figcaption>view B: the formula tree</figcaption></figure><figure><img src="tour/svg/links-t07_links_B.svg" alt="t07_links, view B with binding links" loading="lazy"><figcaption>view B with binding links</figcaption></figure></div></section>
+<section><p>8. Claims, definitions, contents: one judgement stroke, two, none.</p><pre>fig t08_claim [views B] = all t. if s &lt;= u, u &lt;= t then s &lt;= t
+fig t08_definition [views B, judgement definition] = &quot;dead(u)&quot; {not ex x. u R x}
+fig t08_content [views B, judgement content] = ex u. (s &lt;= u° &amp; u R u)</pre><div class="views"><h3><code>t08_claim</code></h3><figure><img src="tour/svg/plain-t08_claim.svg" alt="t08_claim, view B: the formula tree" loading="lazy"><figcaption>view B: the formula tree</figcaption></figure><figure><img src="tour/svg/links-t08_claim.svg" alt="t08_claim, view B with binding links" loading="lazy"><figcaption>view B with binding links</figcaption></figure></div><div class="views"><h3><code>t08_definition</code></h3><figure><img src="tour/svg/plain-t08_definition.svg" alt="t08_definition, view B: the formula tree" loading="lazy"><figcaption>view B: the formula tree</figcaption></figure><figure><img src="tour/svg/links-t08_definition.svg" alt="t08_definition, view B with binding links" loading="lazy"><figcaption>view B with binding links</figcaption></figure></div><div class="views"><h3><code>t08_content</code></h3><figure><img src="tour/svg/plain-t08_content.svg" alt="t08_content, view B: the formula tree" loading="lazy"><figcaption>view B: the formula tree</figcaption></figure><figure><img src="tour/svg/links-t08_content.svg" alt="t08_content, view B with binding links" loading="lazy"><figcaption>view B with binding links</figcaption></figure></div></section>
+<section><p>9. A labelled relation, a composite with its stretches, inequality.</p><pre>fig t09_relations [views B] = if s -[ag]-&gt; t, s &lt;=;R;&lt;= y then s != y</pre><div class="views"><h3><code>t09_relations</code></h3><figure><img src="tour/svg/plain-t09_relations.svg" alt="t09_relations, view B: the formula tree" loading="lazy"><figcaption>view B: the formula tree</figcaption></figure><figure><img src="tour/svg/links-t09_relations.svg" alt="t09_relations, view B with binding links" loading="lazy"><figcaption>view B with binding links</figcaption></figure></div></section>
+<section><p>10. Sketch (view A) placement: drag states, names, arrows and notches; the square at the bottom right corner resizes the canvas (Shift: stretch). Every drag writes a hint into the text above the formula.</p><pre>fig t10_sketch [size (300,150),
+    s@(30,115), u@(150,40), t@(270,115) label (12,4),
+    edge s&gt;u side -, edge u&gt;t side -, edge s&gt;t bend 10] =
+  all u. all t. if s &lt;= u, u &lt;= t then s &lt;= t</pre><div class="views"><h3><code>t10_sketch</code></h3><figure><img src="tour/svg/plain-t10_sketch.svg" alt="t10_sketch, view A: the frame" loading="lazy"><figcaption>view A: the frame</figcaption></figure><figure><img src="tour/svg/plain-t10_sketch_B.svg" alt="t10_sketch, view B: the formula tree" loading="lazy"><figcaption>view B: the formula tree</figcaption></figure><figure><img src="tour/svg/links-t10_sketch_B.svg" alt="t10_sketch, view B with binding links" loading="lazy"><figcaption>view B with binding links</figcaption></figure></div></section>
+
+<section>
+<h3>Legend</h3>
+<figure><img src="tour/svg/legend.svg" alt="legend of the line styles" loading="lazy"></figure>
+</section>
+
+<footer>
+Drawn by <code>frege-diagrams 0.17.1</code> with <code>docs/tour/make_page.py</code>.
+frege-diagrams is open source under the Apache License 2.0.
+· <a href="https://projects.fairflow.co.uk/visual-aids/">Five visual aids</a>
+</footer>
+</body>
+</html>
