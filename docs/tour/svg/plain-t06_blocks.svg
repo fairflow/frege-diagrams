@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="197" height="183" viewBox="0 0 197 183">
+<style>polyline,path,polygon{stroke-linejoin:round}</style>
+<rect width="100%" height="100%" fill="white"/>
+<g transform="translate(-2.0,-3.0)">
+<polyline points="14.0,25.0 14.0,43.0" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M24.0,34.0 L24.0,23.5 Q24.0,20.0 27.5,20.0 L33.7,20.0 Q37.2,20.0 37.2,23.5 L37.2,34.0" fill="none" stroke="#c0392b" stroke-width="1.1" stroke-linecap="round"/>
+<text x="30.6" y="29.7" font-family="Latin Modern Math, STIX Two Math, Cambria Math, Times New Roman, serif" font-size="12" font-style="italic" text-anchor="middle" fill="#c0392b">t</text>
+<polyline points="14.0,34.0 24.0,34.0" fill="none" stroke="#c0392b" stroke-width="1.0" stroke-linecap="round"/>
+<polyline points="37.2,34.0 41.2,34.0" fill="none" stroke="#c0392b" stroke-width="1.0" stroke-linecap="round"/>
+<polyline points="41.2,34.0 61.2,34.0" fill="none" stroke="#c0392b" stroke-width="1.0" stroke-linecap="round"/>
+<polyline points="61.2,34.0 71.2,34.0" fill="none" stroke="#c0392b" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="79.2" cy="34.0" r="4.2" fill="white" stroke="#c0392b" stroke-width="1.1"/>
+<text x="79.2" y="25.0" font-family="Latin Modern Math, STIX Two Math, Cambria Math, Times New Roman, serif" font-size="12" font-style="italic" text-anchor="middle" fill="#c0392b">s</text>
+<path d="M85.4,34.0 L85.8,34.0 L86.4,34.0 Q86.9,34.0 87.5,34.0 L87.5,34.0 Q88.0,34.0 88.5,34.0 L88.5,34.0 Q89.1,34.0 89.6,34.0 L89.7,34.0 Q90.2,34.0 90.8,34.0 L90.8,34.0 Q91.3,34.0 91.8,34.0 L91.9,34.0 Q92.4,34.0 93.0,34.0 L93.0,34.0 Q93.5,34.0 94.0,34.0 L94.0,34.0 Q94.6,34.0 95.1,34.0 L95.2,34.0 Q95.7,34.0 96.2,34.0 L96.2,34.0 Q96.8,34.0 97.3,34.0 L97.4,34.0 Q97.9,34.0 98.5,34.0 L98.5,34.0 Q99.0,34.0 99.5,34.0 L99.5,34.0 Q100.1,34.0 100.6,34.0 L100.7,34.0 Q101.2,34.0 101.8,34.0 L101.8,34.0 Q102.3,34.0 102.8,34.0 L102.9,34.0 Q103.4,34.0 104.0,34.0 L104.0,34.0 Q104.5,34.0 105.0,34.0 L105.0,34.0 Q105.6,34.0 106.1,34.0 L106.2,34.0 Q106.7,34.0 107.2,34.0 L107.2,34.0 Q107.8,34.0 108.3,34.0 L108.4,34.0 Q108.9,34.0 109.5,34.0 L109.5,34.0 Q110.0,34.0 110.5,34.0 L110.5,34.0 Q111.1,34.0 111.6,34.0 L111.7,34.0 Q112.2,34.0 112.8,34.0 L112.8,34.0 Q113.3,34.0 113.8,34.0 L113.9,34.0 Q114.4,34.0 115.0,34.0 L115.0,34.0 Q115.5,34.0 116.0,34.0 L116.6,34.0 L117.0,34.0" fill="none" stroke="#c0392b" stroke-width="1.1" stroke-dasharray="1.2,6.8"/>
+<polygon points="117.0,34.0 109.0,37.6 109.0,30.4" fill="#c0392b"/>
+<circle cx="123.2" cy="34.0" r="4.2" fill="#c0392b" stroke="#c0392b" stroke-width="1.1"/>
+<text x="123.2" y="25.0" font-family="Latin Modern Math, STIX Two Math, Cambria Math, Times New Roman, serif" font-size="12" font-style="italic" text-anchor="middle" fill="#c0392b">t</text>
+<polyline points="61.2,95.0 71.2,95.0" fill="none" stroke="#1b1b1b" stroke-width="1.0" stroke-linecap="round"/>
+<polyline points="71.2,95.0 87.2,76.0" fill="none" stroke="#1b1b1b" stroke-width="1.0" stroke-linecap="round"/>
+<polyline points="87.2,76.0 97.2,76.0" fill="none" stroke="#1b1b1b" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="105.2" cy="76.0" r="4.2" fill="white" stroke="#1b1b1b" stroke-width="1.1"/>
+<text x="105.2" y="67.0" font-family="Latin Modern Math, STIX Two Math, Cambria Math, Times New Roman, serif" font-size="12" font-style="italic" text-anchor="middle" fill="#1b1b1b">u</text>
+<path d="M111.4,76.0 L111.8,76.0 L112.4,76.0 Q112.9,76.0 113.5,76.0 L113.5,76.0 Q114.0,76.0 114.5,76.0 L114.5,76.0 Q115.1,76.0 115.6,76.0 L115.7,76.0 Q116.2,76.0 116.8,76.0 L116.8,76.0 Q117.3,76.0 117.8,76.0 L117.9,76.0 Q118.4,76.0 119.0,76.0 L119.0,76.0 Q119.5,76.0 120.0,76.0 L120.0,76.0 Q120.6,76.0 121.1,76.0 L121.2,76.0 Q121.7,76.0 122.2,76.0 L122.2,76.0 Q122.8,76.0 123.3,76.0 L123.4,76.0 Q123.9,76.0 124.5,76.0 L124.5,76.0 Q125.0,76.0 125.5,76.0 L125.5,76.0 Q126.1,76.0 126.6,76.0 L126.7,76.0 Q127.2,76.0 127.8,76.0 L127.8,76.0 Q128.3,76.0 128.9,76.0 L128.9,76.0 Q129.4,76.0 129.9,76.0 L129.9,76.0 Q130.5,76.0 131.1,76.0 L131.1,76.0 Q131.6,76.0 132.1,76.0 L132.1,76.0 Q132.7,76.0 133.2,76.0 L133.2,76.0 Q133.8,76.0 134.4,76.0 L134.4,76.0 Q134.9,76.0 135.4,76.0 L135.4,76.0 Q136.0,76.0 136.6,76.0 L136.6,76.0 Q137.1,76.0 137.6,76.0 L137.6,76.0 Q138.2,76.0 138.8,76.0 L138.8,76.0 Q139.3,76.0 139.9,76.0 L139.9,76.0 Q140.4,76.0 140.9,76.0 L140.9,76.0 Q141.5,76.0 142.1,76.0 L142.6,76.0 L143.0,76.0" fill="none" stroke="#1b1b1b" stroke-width="1.1" stroke-dasharray="1.2,6.8"/>
+<polygon points="143.0,76.0 135.0,79.6 135.0,72.4" fill="#1b1b1b"/>
+<circle cx="149.2" cy="76.0" r="4.2" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.1"/>
+<text x="149.2" y="67.0" font-family="Latin Modern Math, STIX Two Math, Cambria Math, Times New Roman, serif" font-size="12" font-style="italic" text-anchor="middle" fill="#1b1b1b">t</text>
+<polyline points="71.2,95.0 87.2,116.0" fill="none" stroke="#1b1b1b" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M97.2,116.0 L105.4,130.0 Q107.2,133.0 109.0,130.0 L117.2,116.0" fill="none" stroke="#1b1b1b" stroke-width="1.1" stroke-linecap="round"/>
+<text x="107.2" y="123.8" font-family="Latin Modern Math, STIX Two Math, Cambria Math, Times New Roman, serif" font-size="12" font-style="italic" text-anchor="middle" fill="#1b1b1b">v</text>
+<polyline points="87.2,116.0 97.2,116.0" fill="none" stroke="#1b1b1b" stroke-width="1.0" stroke-linecap="round"/>
+<polyline points="117.2,116.0 121.2,116.0" fill="none" stroke="#1b1b1b" stroke-width="1.0" stroke-linecap="round"/>
+<polyline points="121.2,116.0 131.2,116.0" fill="none" stroke="#1b1b1b" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="139.2" cy="116.0" r="4.2" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.1"/>
+<text x="139.2" y="107.0" font-family="Latin Modern Math, STIX Two Math, Cambria Math, Times New Roman, serif" font-size="12" font-style="italic" text-anchor="middle" fill="#1b1b1b">t</text>
+<path d="M145.4,116.0 L145.8,116.0 L146.4,116.0 Q146.9,116.0 147.4,116.0 L147.4,116.0 Q148.0,116.0 148.6,116.0 L148.6,116.0 Q149.1,116.0 149.6,116.0 L149.6,116.0 Q150.2,116.0 150.8,116.0 L150.8,116.0 Q151.3,116.0 151.9,116.0 L151.9,116.0 Q152.4,116.0 152.9,116.0 L152.9,116.0 Q153.5,116.0 154.1,116.0 L154.1,116.0 Q154.6,116.0 155.1,116.0 L155.1,116.0 Q155.7,116.0 156.2,116.0 L156.2,116.0 Q156.8,116.0 157.4,116.0 L157.4,116.0 Q157.9,116.0 158.4,116.0 L158.4,116.0 Q159.0,116.0 159.6,116.0 L159.6,116.0 Q160.1,116.0 160.6,116.0 L160.6,116.0 Q161.2,116.0 161.8,116.0 L161.8,116.0 Q162.3,116.0 162.9,116.0 L162.9,116.0 Q163.4,116.0 163.9,116.0 L163.9,116.0 Q164.5,116.0 165.1,116.0 L165.1,116.0 Q165.6,116.0 166.1,116.0 L166.1,116.0 Q166.7,116.0 167.2,116.0 L167.2,116.0 Q167.8,116.0 168.4,116.0 L168.4,116.0 Q168.9,116.0 169.4,116.0 L169.4,116.0 Q170.0,116.0 170.6,116.0 L170.6,116.0 Q171.1,116.0 171.6,116.0 L171.6,116.0 Q172.2,116.0 172.8,116.0 L172.8,116.0 Q173.3,116.0 173.9,116.0 L173.9,116.0 Q174.4,116.0 174.9,116.0 L174.9,116.0 Q175.5,116.0 176.1,116.0 L176.6,116.0 L177.0,116.0" fill="none" stroke="#1b1b1b" stroke-width="1.1" stroke-linecap="round"/>
+<polygon points="177.0,116.0 169.0,119.6 169.0,112.4" fill="#1b1b1b"/>
+<circle cx="183.2" cy="116.0" r="4.2" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.1"/>
+<text x="183.2" y="107.0" font-family="Latin Modern Math, STIX Two Math, Cambria Math, Times New Roman, serif" font-size="12" font-style="italic" text-anchor="middle" fill="#1b1b1b">v</text>
+<circle cx="71.2" cy="95.0" r="2.2" fill="#1b1b1b"/>
+<polyline points="61.2,34.0 61.2,95.0" fill="none" stroke="#1b1b1b" stroke-width="1.0" stroke-linecap="round"/>
+<polyline points="51.2,170.0 61.2,170.0" fill="none" stroke="#1b1b1b" stroke-width="1.0" stroke-linecap="round"/>
+<circle cx="69.2" cy="170.0" r="4.2" fill="white" stroke="#1b1b1b" stroke-width="1.1"/>
+<text x="69.2" y="161.0" font-family="Latin Modern Math, STIX Two Math, Cambria Math, Times New Roman, serif" font-size="12" font-style="italic" text-anchor="middle" fill="#1b1b1b">s</text>
+<path d="M75.4,170.0 L75.8,170.0 L76.4,170.0 Q76.9,170.0 77.5,170.0 L77.5,170.0 Q78.0,170.0 78.5,170.0 L78.5,170.0 Q79.1,170.0 79.6,170.0 L79.7,170.0 Q80.2,170.0 80.8,170.0 L80.8,170.0 Q81.3,170.0 81.8,170.0 L81.9,170.0 Q82.4,170.0 83.0,170.0 L83.0,170.0 Q83.5,170.0 84.0,170.0 L84.0,170.0 Q84.6,170.0 85.1,170.0 L85.2,170.0 Q85.7,170.0 86.2,170.0 L86.2,170.0 Q86.8,170.0 87.3,170.0 L87.4,170.0 Q87.9,170.0 88.5,170.0 L88.5,170.0 Q89.0,170.0 89.5,170.0 L89.5,170.0 Q90.1,170.0 90.6,170.0 L90.7,170.0 Q91.2,170.0 91.8,170.0 L91.8,170.0 Q92.3,170.0 92.8,170.0 L92.9,170.0 Q93.4,170.0 94.0,170.0 L94.0,170.0 Q94.5,170.0 95.0,170.0 L95.0,170.0 Q95.6,170.0 96.1,170.0 L96.2,170.0 Q96.7,170.0 97.2,170.0 L97.2,170.0 Q97.8,170.0 98.3,170.0 L98.4,170.0 Q98.9,170.0 99.5,170.0 L99.5,170.0 Q100.0,170.0 100.5,170.0 L100.5,170.0 Q101.1,170.0 101.6,170.0 L101.7,170.0 Q102.2,170.0 102.8,170.0 L102.8,170.0 Q103.3,170.0 103.8,170.0 L103.9,170.0 Q104.4,170.0 105.0,170.0 L105.0,170.0 Q105.5,170.0 106.0,170.0 L106.6,170.0 L107.0,170.0" fill="none" stroke="#1b1b1b" stroke-width="1.1" stroke-dasharray="1.2,6.8"/>
+<polygon points="107.0,170.0 99.0,173.6 99.0,166.4" fill="#1b1b1b"/>
+<circle cx="113.2" cy="170.0" r="4.2" fill="white" stroke="#1b1b1b" stroke-width="1.1"/>
+<text x="113.2" y="161.0" font-family="Latin Modern Math, STIX Two Math, Cambria Math, Times New Roman, serif" font-size="12" font-style="italic" text-anchor="middle" fill="#1b1b1b">u</text>
+<polyline points="51.2,34.0 51.2,170.0" fill="none" stroke="#1b1b1b" stroke-width="1.0" stroke-linecap="round"/>
+</g>
+</svg>
