@@ -398,7 +398,7 @@ function drawBlock(){
     if(block===b) drawBlockHandles(r0); }
   const A=$("paperA"); if(!A) return;
   for(const g of A.querySelectorAll('g[data-k="edge"]')){ if(!inBlock(g.dataset.path||"",b)) continue;
-    for(const pl of g.querySelectorAll("polyline")){ if(pl.getAttribute("stroke")==="transparent") continue; const c=pl.cloneNode(); c.setAttribute("stroke","rgba(36,87,166,0.35)"); c.setAttribute("stroke-width","6"); c.removeAttribute("stroke-dasharray"); c.setAttribute("fill","none"); c.setAttribute("class","blockmark"); c.style.pointerEvents="none"; g.parentNode.insertBefore(c,g); } }
+    for(const pl of g.querySelectorAll("polyline")){ if(pl.getAttribute("stroke")==="transparent") continue; const c=pl.cloneNode(); c.setAttribute("stroke","rgba(36,87,166,0.35)"); c.setAttribute("stroke-width","6"); c.removeAttribute("stroke-dasharray"); c.removeAttribute("stroke-opacity"); c.setAttribute("fill","none"); c.setAttribute("class","blockmark"); c.style.pointerEvents="none"; g.parentNode.insertBefore(c,g); } }
   for(const g of A.querySelectorAll('g[data-k="state"][data-part="dot"]')){ if(!(g.dataset.paths||"").split(" ").some(p=>p&&inBlock(p,b))) continue;
     const c0=g.querySelector("circle"); const c=document.createElementNS(SVGNS,"circle"); c.setAttribute("cx",c0.getAttribute("cx")); c.setAttribute("cy",c0.getAttribute("cy")); c.setAttribute("r","8"); c.setAttribute("fill","rgba(36,87,166,0.18)"); c.setAttribute("class","blockmark"); c.style.pointerEvents="none"; g.parentNode.insertBefore(c,g); }
 }

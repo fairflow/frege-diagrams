@@ -5,6 +5,10 @@ was merged as, the date and time (UTC) of that commit, and the tag if one
 is applied. `framediag --version` prints the version; the editor shows it
 with the commit it runs from.
 
+## 0.18.0 (unreleased)
+
+* The figure editor draws the soft style fully: every bend of a stroke, link or notch is rounded in both views, as `framediag` draws it (until now the editor kept square bends, so it looked like the classic style with thinner lines). Under each rounded line its square polyline stays in the editor's output, invisible (`stroke-opacity="0" data-hit="1"`), so the handles, the hit areas and every drag work as before. This applies to `--annotate` output and to `--serve`, hence to the browser editor and to the VS Code editor once a project's pin is raised. `--style classic`, and the soft output without `--annotate`, are unchanged byte for byte (compared on every figure of `examples/`). New tests in `FregeDiagrams/Test.lean` check, for both views with links, that the rounded paths are those of the static output and that each has its hit line with the points of the square drawing.
+
 ## 0.17.1 (unreleased)
 
 * A static tour page for GitHub Pages: `docs/index.html` shows `examples/tour.fgd` figure by figure, each figure's text and comment beside its views (view A, view B, view B with links) drawn by `framediag`, with the commands to run the editor and a short recording of it (`docs/tour/editor-demo.gif`). `python3 docs/tour/make_page.py` regenerates the page and its SVGs (`docs/tour/svg/`); `docs/.nojekyll` serves `docs/` as it is. No library or tool code changed.

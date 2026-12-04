@@ -647,3 +647,51 @@ def figB (s : String) : Fig := ((parseFile s).toOption.bind (·.head?)).getD def
   fun | .loop _ _ _ a => some a | _ => none) == [45.0, 165.0, 285.0]
 
 end FregeDiagrams.Test.SpecB
+
+/-! ## The soft style in the editor: rounded paths over invisible hit lines
+
+The editor's output (`annotate`) draws every bend rounded, as the static
+output does, and keeps the square polyline under it, invisible (`HIT_ATTR`),
+for the editor's handles and hit tests.  Both views, links included. -/
+
+namespace FregeDiagrams.Test.SoftEditor
+open FregeDiagrams
+
+def f := (Fig.parse "fig f = all t. if s <= u, u <= t then (s <= t & not t R t)").toOption.get!
+def count (s pat : String) : Nat := (s.splitOn pat).length - 1
+/-- the `d` of every path -/
+def ds (s : String) : List String :=
+  (s.splitOn "<path d=\"").drop 1 |>.map fun t => (t.splitOn "\"").headD ""
+/-- every polyline, as the text of its element after `points="` -/
+def polys (s : String) : List String :=
+  (s.splitOn "<polyline points=\"").drop 1 |>.map fun t => (t.splitOn "/>").headD ""
+def ptsOf (p : String) : String := (p.splitOn "\"").headD ""
+def bent (p : String) : Bool := (parsePoints (ptsOf p)).size ≥ 3
+def hit (p : String) : Bool := count p "data-hit=\"1\"" == 1
+/-- views A and B, links on -/
+def views (o : DrawOpts) : List String :=
+  let o := f.drawOpts { o with links := true }
+  [(f.toDiagram o).svg, (f.toTreeDiagram.render o).svg]
+
+def soft := views { annotate := true }
+def plain := views {}
+def classic := views { annotate := true, style := .classic }
+
+-- there are bends to round, in both views
+#guard soft.all fun s => (ds s).length > 0
+-- the rounded paths are those of the static output
+#guard (soft.zip plain).all fun (s, p) => ds s == ds p
+-- one hit line per rounded path, with the points of the square drawing
+#guard soft.all fun s => ((polys s).filter hit).length == (ds s).length
+#guard (soft.zip classic).all fun (s, c) =>
+  ((polys s).filter hit).map ptsOf == ((polys c).filter bent).map ptsOf
+-- no bent polyline is left visible; straight ones are as before
+#guard soft.all fun s => (polys s).all fun p => !bent p || hit p
+#guard (soft.zip plain).all fun (s, p) =>
+  ((polys s).filter (!hit ·)).map ptsOf == (polys p).map ptsOf
+-- the hit line is the element after its path, with the same attributes
+#guard soft.all fun s => count s "/>\n<polyline points=\"" ≥ (ds s).length
+-- the classic style has no paths and no hit lines
+#guard classic.all fun s => count s "<path" == 0 && count s "data-hit" == 0
+
+end FregeDiagrams.Test.SoftEditor
