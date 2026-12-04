@@ -621,9 +621,16 @@ def parsePoints (s : String) : Array P :=
       pure (⟨px, py⟩ : P)
     | _ => none
 
-/-- The soft style, applied to a drawn SVG: widths, round joins, and (unless
-`keepLines`, which the editor needs for its handles) every polyline with a
-bend drawn as a path with rounded corners. -/
+/-- The attribute that makes a polyline of the editor's output invisible: it
+stays as the hit line (and the points the editor reads) under the rounded
+path that is drawn for it. -/
+def HIT_ATTR : String := " stroke-opacity=\"0\" data-hit=\"1\""
+
+/-- The soft style, applied to a drawn SVG: widths, round joins, and every
+polyline with a bend drawn as a path with rounded corners.  With `keepLines`
+(the editor's annotated output) each such polyline is kept as well, right
+after its path and with the same attributes, but invisible (`HIT_ATTR`):
+the editor reads its points and uses it to hit-test. -/
 def softSvg (svg : String) (keepLines : Bool := false) : String := Id.run do
   -- stroke widths
   let parts := svg.splitOn "stroke-width=\""
@@ -635,7 +642,6 @@ def softSvg (svg : String) (keepLines : Bool := false) : String := Id.run do
   -- round joins everywhere
   out := out.replace "<rect width=\"100%\" height=\"100%\" fill=\"white\"/>"
     "<style>polyline,path,polygon{stroke-linejoin:round}</style>\n<rect width=\"100%\" height=\"100%\" fill=\"white\"/>"
-  if keepLines then return out
   -- rounded corners
   let parts := out.splitOn "<polyline points=\""
   let mut res := parts.headD ""
@@ -643,8 +649,16 @@ def softSvg (svg : String) (keepLines : Bool := false) : String := Id.run do
     match p.splitOn "\"" with
     | ptsStr :: rest =>
       let pts := parsePoints ptsStr
-      if pts.size ≥ 3 then res := res ++ "<path d=\"" ++ roundedPath pts SOFT_R ++ "\"" ++ "\"".intercalate rest
-      else res := res ++ "<polyline points=\"" ++ p
+      let tail := "\"" ++ "\"".intercalate rest
+      if pts.size < 3 then res := res ++ "<polyline points=\"" ++ p
+      else if !keepLines then res := res ++ "<path d=\"" ++ roundedPath pts SOFT_R ++ tail
+      else
+        -- the attributes of the element, up to its end `/>`
+        match tail.splitOn "/>" with
+        | attrs :: after =>
+          res := res ++ "<path d=\"" ++ roundedPath pts SOFT_R ++ attrs ++ "/>\n" ++
+            "<polyline points=\"" ++ ptsStr ++ attrs ++ HIT_ATTR ++ "/>" ++ "/>".intercalate after
+        | [] => res := res ++ "<polyline points=\"" ++ p
     | [] => res := res ++ "<polyline points=\"" ++ p
   return res
 
